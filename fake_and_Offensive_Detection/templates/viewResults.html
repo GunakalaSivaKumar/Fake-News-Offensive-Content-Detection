@@ -1,0 +1,212 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Model Results</title>
+
+<!-- Bootstrap -->
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+
+<!-- Chart.js -->
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+<style>
+body {
+    background: linear-gradient(135deg, #0a0f2c, #1a1f4b, #2d1e60);
+    color: #fff;
+    font-family: 'Poppins', sans-serif;
+}
+
+/* NAVBAR */
+.navbar {
+    background: rgba(10,15,44,0.95);
+    backdrop-filter: blur(10px);
+}
+
+.navbar-brand {
+    color: #00e5ff !important;
+    font-weight: 700;
+}
+
+.nav-link {
+    color: #ddd !important;
+    margin-left: 10px;
+}
+
+.nav-link:hover {
+    color: #00e5ff !important;
+}
+
+/* CHART CARD */
+.chart-card {
+    background: rgba(255,255,255,0.05);
+    padding: 15px;
+    border-radius: 15px;
+    box-shadow: 0 0 20px rgba(0,0,0,0.4);
+}
+
+/* FIX CHART SIZE */
+canvas {
+    max-height: 220px !important;
+}
+</style>
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+<nav class="navbar navbar-expand-lg navbar-dark">
+<div class="container">
+    <a class="navbar-brand" href="{% url 'userhome' %}">AI Detector</a>
+
+    <button class="navbar-toggler" data-bs-toggle="collapse" data-bs-target="#navBar">
+        <span class="navbar-toggler-icon"></span>
+    </button>
+
+    <div class="collapse navbar-collapse" id="navBar">
+        <ul class="navbar-nav ms-auto">
+
+            <li class="nav-item">
+                <a class="nav-link" href="{% url 'userhome' %}">Home</a>
+            </li>
+
+            <li class="nav-item">
+                <a class="nav-link" href="{% url 'trainmodel' %}">Train Models</a>
+            </li>
+
+            <li class="nav-item">
+                <a class="nav-link active" href="#">Results</a>
+            </li>
+
+            <li class="nav-item">
+                <a class="nav-link text-danger" href="{% url 'logout' %}">Logout</a>
+            </li>
+
+        </ul>
+    </div>
+</div>
+</nav>
+
+<!-- CONTENT -->
+<div class="container mt-5">
+
+    <h3 class="text-center mb-4">Model Performance Dashboard</h3>
+
+    <div class="row g-4">
+
+        <!-- Accuracy -->
+        <div class="col-md-6">
+            <div class="chart-card">
+                <h6 class="text-center">Accuracy (%)</h6>
+                <canvas id="accuracyChart"></canvas>
+            </div>
+        </div>
+
+        <!-- Precision -->
+        <div class="col-md-6">
+            <div class="chart-card">
+                <h6 class="text-center">Precision (%)</h6>
+                <canvas id="precisionChart"></canvas>
+            </div>
+        </div>
+
+        <!-- Recall -->
+        <div class="col-md-6">
+            <div class="chart-card">
+                <h6 class="text-center">Recall (%)</h6>
+                <canvas id="recallChart"></canvas>
+            </div>
+        </div>
+
+        <!-- F1 Score -->
+        <div class="col-md-6">
+            <div class="chart-card">
+                <h6 class="text-center">F1 Score (%)</h6>
+                <canvas id="f1Chart"></canvas>
+            </div>
+        </div>
+
+    </div>
+
+</div>
+
+<!-- CHART SCRIPT -->
+<script>
+
+let labels = {{ models|safe }};
+let accuracy = {{ accuracy|safe }};
+let precision = {{ precision|safe }};
+let recall = {{ recall|safe }};
+let f1score = {{ f1score|safe }};
+
+// Common options
+const options = {
+    responsive: true,
+    plugins: {
+        legend: { display: false }
+    },
+    scales: {
+        y: {
+            beginAtZero: true
+        }
+    }
+};
+
+// Accuracy Chart
+new Chart(document.getElementById('accuracyChart'), {
+    type: 'bar',
+    data: {
+        labels: labels,
+        datasets: [{
+            label: 'Accuracy',
+            data: accuracy
+        }]
+    },
+    options: options
+});
+
+// Precision Chart
+new Chart(document.getElementById('precisionChart'), {
+    type: 'bar',
+    data: {
+        labels: labels,
+        datasets: [{
+            label: 'Precision',
+            data: precision
+        }]
+    },
+    options: options
+});
+
+// Recall Chart
+new Chart(document.getElementById('recallChart'), {
+    type: 'bar',
+    data: {
+        labels: labels,
+        datasets: [{
+            label: 'Recall',
+            data: recall
+        }]
+    },
+    options: options
+});
+
+// F1 Score Chart
+new Chart(document.getElementById('f1Chart'), {
+    type: 'bar',
+    data: {
+        labels: labels,
+        datasets: [{
+            label: 'F1 Score',
+            data: f1score
+        }]
+    },
+    options: options
+});
+
+</script>
+
+</body>
+</html>

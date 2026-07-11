@@ -1,0 +1,171 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>User Home</title>
+
+<!-- Bootstrap -->
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+
+<!-- Fonts -->
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+<!-- Icons -->
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+<style>
+
+body {
+    font-family: 'Poppins', sans-serif;
+    background: linear-gradient(135deg, #0a0f2c, #1a1f4b, #2d1e60);
+    color: #fff;
+}
+
+/* NAVBAR */
+.navbar {
+    background: rgba(10, 15, 44, 0.9);
+    backdrop-filter: blur(10px);
+}
+
+.navbar-brand {
+    font-weight: 700;
+    color: #00e5ff !important;
+}
+
+.nav-link {
+    color: #ddd !important;
+    margin-left: 15px;
+}
+
+.nav-link:hover {
+    color: #00e5ff !important;
+}
+
+/* HERO */
+.hero {
+    padding-top: 100px;
+    text-align: center;
+}
+
+.hero h2 {
+    font-weight: 700;
+    background: linear-gradient(90deg, #00e5ff, #7c4dff);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+/* CARDS */
+.card-box {
+    background: rgba(255,255,255,0.05);
+    border-radius: 15px;
+    padding: 30px;
+    text-align: center;
+    transition: 0.3s;
+    border: 1px solid rgba(255,255,255,0.1);
+}
+
+.card-box:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 0 25px rgba(124,77,255,0.5);
+}
+
+.card-box i {
+    font-size: 2.5rem;
+    margin-bottom: 15px;
+    color: #00e5ff;
+}
+
+/* BUTTON */
+.btn-custom {
+    background: linear-gradient(90deg, #00e5ff, #7c4dff);
+    border: none;
+    border-radius: 20px;
+    padding: 8px 20px;
+}
+
+.btn-custom:hover {
+    box-shadow: 0 0 15px rgba(0,229,255,0.6);
+}
+
+/* RESPONSIVE */
+@media(max-width:768px){
+    .hero h2 {
+        font-size: 1.8rem;
+    }
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+<nav class="navbar navbar-expand-lg navbar-dark fixed-top">
+<div class="container">
+    <a class="navbar-brand" href="#">AI Detector</a>
+
+    <button class="navbar-toggler" data-bs-toggle="collapse" data-bs-target="#nav">
+        <span class="navbar-toggler-icon"></span>
+    </button>
+
+    <div class="collapse navbar-collapse" id="nav">
+        <ul class="navbar-nav ms-auto">
+            <li class="nav-item"><a class="nav-link active" href="{% url 'userhome' %}">Home</a></li>
+            <li class="nav-item"><a class="nav-link" href="{% url 'profile' %}">Profile</a></li>
+            <li class="nav-item"><a class="nav-link" href="{% url 'trainmodel' %}">Train Models</a></li>
+			<li class="nav-item"><a class="nav-link" href="{% url 'results' %}">View Results</a></li>
+            <li class="nav-item"><a class="nav-link" href="{% url 'predict' %}">Predict Text</a></li>
+            <li class="nav-item"><a class="nav-link text-danger" href="{% url 'logout' %}">Logout</a></li>
+        </ul>
+    </div>
+</div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+    <div class="container">
+        <h2>Welcome, {{ request.session.username }}</h2>
+        <p class="mt-2">Manage your AI text detection system from here</p>
+    </div>
+</section>
+
+<!-- DASHBOARD CARDS -->
+<section class="container mt-5">
+    <div class="row g-4">
+
+        <div class="col-md-4">
+            <div class="card-box">
+                <i class="fa-solid fa-user"></i>
+                <h5>Profile</h5>
+                <p>View and manage your account details.</p>
+                <a href="{% url 'profile' %}" class="btn btn-custom">Open</a>
+            </div>
+        </div>
+
+        <div class="col-md-4">
+            <div class="card-box">
+                <i class="fa-solid fa-brain"></i>
+                <h5>Train Models</h5>
+                <p>Train ML models with dataset.</p>
+                <a href="{% url 'trainmodel' %}" class="btn btn-custom">Train</a>
+            </div>
+        </div>
+
+        <div class="col-md-4">
+            <div class="card-box">
+                <i class="fa-solid fa-magnifying-glass"></i>
+                <h5>Predict Text</h5>
+                <p>Analyze text for fake and offensive content.</p>
+                <a href="{% url 'predict' %}" class="btn btn-custom">Predict</a>
+            </div>
+        </div>
+
+    </div>
+</section>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+
+</body>
+</html>

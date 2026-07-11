@@ -1,0 +1,111 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Predict Text</title>
+
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+<style>
+body {
+    font-family: 'Poppins', sans-serif;
+    background: linear-gradient(135deg, #0a0f2c, #1a1f4b, #2d1e60);
+    color: #fff;
+}
+
+/* NAVBAR */
+.navbar {
+    background: rgba(10,15,44,0.95);
+}
+
+.nav-link {
+    color:#ddd !important;
+}
+
+.nav-link:hover {
+    color:#00e5ff !important;
+}
+
+/* CARD */
+.predict-card {
+    background: rgba(255,255,255,0.05);
+    padding:40px;
+    border-radius:20px;
+    backdrop-filter: blur(15px);
+    box-shadow:0 0 30px rgba(0,0,0,0.5);
+}
+
+/* BUTTON */
+.btn-predict {
+    background: linear-gradient(90deg,#00e5ff,#7c4dff);
+    border:none;
+    padding:12px;
+    border-radius:10px;
+}
+
+/* RESULT */
+.result-box {
+    margin-top:20px;
+    padding:20px;
+    border-radius:10px;
+    background: rgba(0,229,255,0.1);
+}
+</style>
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+<nav class="navbar navbar-expand-lg navbar-dark">
+<div class="container">
+    <a class="navbar-brand" href="{% url 'userhome' %}">AI Detector</a>
+
+    <div class="ms-auto">
+       
+        
+        <a class="nav-link d-inline text-danger" href="{% url 'logout' %}">Logout</a>
+    </div>
+</div>
+</nav>
+
+<!-- CONTENT -->
+<div class="container mt-5">
+<div class="row justify-content-center">
+<div class="col-md-7">
+
+<div class="predict-card text-center">
+
+    <h3>Predict Malayalam Text</h3>
+    <p>Fake / Real & Offensive Detection</p>
+
+    <form method="POST">
+        {% csrf_token %}
+
+        <textarea name="text" class="form-control mb-3" rows="5"
+        placeholder="Enter Malayalam text here..." required></textarea>
+
+        <button class="btn btn-predict w-100">
+            <i class="fa-solid fa-magnifying-glass"></i> Predict
+        </button>
+    </form>
+
+    {% if result %}
+    <div class="result-box">
+        <h5>Prediction Result</h5>
+        <p><strong>Fake/Real:</strong> {{ result.fake }}</p>
+        <p><strong>Offensive/Normal:</strong> {{ result.offensive }}</p>
+    </div>
+    {% endif %}
+
+</div>
+
+</div>
+</div>
+</div>
+
+</body>
+</html>

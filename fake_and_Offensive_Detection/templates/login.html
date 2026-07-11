@@ -1,0 +1,167 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>User Login</title>
+
+<!-- Bootstrap -->
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+
+<!-- Google Font -->
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+<!-- Icons -->
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+<style>
+
+body {
+    font-family: 'Poppins', sans-serif;
+    background: linear-gradient(135deg, #0a0f2c, #1a1f4b, #2d1e60);
+    color: #fff;
+}
+
+/* NAVBAR */
+.navbar {
+    background: rgba(10, 15, 44, 0.85);
+    backdrop-filter: blur(10px);
+}
+
+.navbar-brand {
+    font-weight: 700;
+    font-size: 1.5rem;
+    color: #00e5ff !important;
+}
+
+.nav-link {
+    color: #ddd !important;
+    margin-left: 15px;
+}
+
+.nav-link:hover {
+    color: #00e5ff !important;
+}
+
+/* LOGIN SECTION */
+.login-section {
+    height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+/* CARD */
+.login-card {
+    background: rgba(255,255,255,0.05);
+    padding: 40px;
+    border-radius: 20px;
+    backdrop-filter: blur(15px);
+    border: 1px solid rgba(255,255,255,0.1);
+    box-shadow: 0 0 30px rgba(0,0,0,0.5);
+    width: 100%;
+    max-width: 400px;
+}
+
+/* INPUT */
+.form-control {
+    background: rgba(0,0,0,0.4);
+    border: none;
+    color: #fff;
+    border-radius: 10px;
+}
+
+.form-control::placeholder {
+    color: #aaa;
+}
+
+/* BUTTON */
+.btn-login {
+    background: linear-gradient(90deg, #00e5ff, #7c4dff);
+    border: none;
+    border-radius: 10px;
+    padding: 10px;
+}
+
+.btn-login:hover {
+    transform: scale(1.05);
+    box-shadow: 0 0 15px rgba(0,229,255,0.6);
+}
+
+/* LINKS */
+.extra-links a {
+    color: #00e5ff;
+    text-decoration: none;
+}
+
+.extra-links a:hover {
+    text-decoration: underline;
+}
+
+/* RESPONSIVE */
+@media(max-width:768px){
+    .login-card {
+        padding: 25px;
+    }
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+<nav class="navbar navbar-expand-lg navbar-dark fixed-top">
+<div class="container">
+    <a class="navbar-brand" href="/">AI Detector</a>
+
+    <button class="navbar-toggler" data-bs-toggle="collapse" data-bs-target="#nav">
+        <span class="navbar-toggler-icon"></span>
+    </button>
+
+    <div class="collapse navbar-collapse" id="nav">
+        <ul class="navbar-nav ms-auto">
+            <li class="nav-item"><a class="nav-link active" href="{% url 'index' %}">Home</a></li>
+            <li class="nav-item"><a class="nav-link" href="{% url 'login' %}">User Login</a></li>
+            <li class="nav-item"><a class="nav-link" href="{% url 'register' %}">Register</a></li>
+        </ul>
+    </div>
+</div>
+</nav>
+
+<!-- LOGIN -->
+<section class="login-section">
+    <div class="login-card text-center">
+
+        <h3 class="mb-4">User Login</h3>
+
+        <form method="POST" action="{% url 'login' %}">
+            {% csrf_token %}
+
+            <div class="mb-3">
+                <input type="text" name="username" class="form-control"
+                placeholder="Username" required>
+            </div>
+
+            <div class="mb-3">
+                <input type="password" name="password" class="form-control"
+                placeholder="Password" required>
+            </div>
+
+            <button class="btn btn-login w-100">
+                <i class="fa-solid fa-right-to-bracket"></i> Login
+            </button>
+        </form>
+
+        <div class="extra-links mt-3">
+            <p>Don't have an account? <a href="{% url 'register' %}">Register</a></p>
+        </div>
+
+    </div>
+</section>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+
+</body>
+</html>
